@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamVault — Login</title>
+    <meta name="description" content="Sign in to StreamVault and manage all your OTT subscriptions in one place." />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+</head>
+
+<body>
+
+    <!-- Animated background -->
+    <canvas id="particles-canvas"></canvas>
+    <div class="blob-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Theme toggle (top-right) -->
+    <div style="position:fixed;top:20px;right:20px;z-index:100;display:flex;align-items:center;gap:8px">
+        <span style="font-size:0.8rem;color:var(--text-muted)">🌙</span>
+        <button class="theme-toggle" id="theme-btn" title="Toggle theme" aria-label="Toggle dark/light mode">
+            <span class="theme-toggle-icon moon">🌙</span>
+            <span class="theme-toggle-icon sun">☀️</span>
+        </button>
+        <span style="font-size:0.8rem;color:var(--text-muted)">☀️</span>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast-container"></div>
+
+    <!-- Auth Page -->
+    <main class="auth-page">
+        <div class="auth-card glass">
+
+            <!-- Logo -->
+            <div class="auth-logo">
+                <div class="logo-icon">📺</div>
+                <div class="logo-text">Stream<span>Vault</span></div>
+            </div>
+
+            <!-- ═══════════ LOGIN VIEW ═══════════ -->
+            <div class="auth-view active" id="login-view">
+                <h1 class="auth-title">Welcome back 👋</h1>
+                <p class="auth-subtitle">Sign in to manage your subscriptions</p>
+
+                <!-- Global error -->
+                <div class="global-error error-msg" id="login-global-err"></div>
+
+                <form class="auth-form" id="login-form" novalidate>
+                    <!-- Username -->
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <div class="input-wrap">
+                            <input type="text" id="login-username" placeholder="Enter your username"
+                                autocomplete="username" required />
+                            <span class="icon">👤</span>
+                        </div>
+                        <span class="error-msg" id="login-user-err"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="login-password" placeholder="Enter your password"
+                                autocomplete="current-password" required />
+                            <span class="icon">🔒</span>
+                            <button type="button" class="pwd-toggle" id="login-pwd-toggle"
+                                title="Show/hide password">👁️</button>
+                        </div>
+                        <span class="error-msg" id="login-pass-err"></span>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-primary btn-full mt-2" id="login-btn">
+                        <span class="btn-text">Sign In →</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </form>
+
+                <!-- Demo hint -->
+                <div class="demo-hint">
+                    New here? Register below — or use any username &amp; password you set up.
+                </div>
+
+                <div class="auth-divider">or</div>
+
+                <p class="auth-switch">
+                    Don't have an account? <a id="to-register">Create one free</a>
+                </p>
+            </div>
+
+            <!-- ═══════════ REGISTER VIEW ═══════════ -->
+            <div class="auth-view" id="register-view">
+                <h1 class="auth-title">Create account 🚀</h1>
+                <p class="auth-subtitle">Join StreamVault for free in seconds</p>
+
+                <!-- Global error -->
+                <div class="global-error error-msg" id="reg-global-err"></div>
+
+                <form class="auth-form" id="register-form" novalidate>
+                    <!-- Username -->
+                    <div class="form-group">
+                        <label for="reg-username">Username</label>
+                        <div class="input-wrap">
+                            <input type="text" id="reg-username" placeholder="Choose a username" autocomplete="username"
+                                required minlength="3" />
+                            <span class="icon">👤</span>
+                        </div>
+                        <span class="error-msg" id="reg-user-err"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="reg-password" placeholder="Create a strong password"
+                                autocomplete="new-password" required minlength="6" />
+                            <span class="icon">🔒</span>
+                            <button type="button" class="pwd-toggle" id="reg-pwd-toggle"
+                                title="Show/hide password">👁️</button>
+                        </div>
+                        <!-- Password strength -->
+                        <div class="pwd-strength" id="pwd-strength-bars">
+                            <div class="pwd-strength-bar"></div>
+                            <div class="pwd-strength-bar"></div>
+                            <div class="pwd-strength-bar"></div>
+                        </div>
+                        <span class="pwd-strength-label" id="strength-label"></span>
+                        <span class="error-msg" id="reg-pass-err"></span>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <label for="reg-confirm">Confirm Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="reg-confirm" placeholder="Repeat your password"
+                                autocomplete="new-password" required />
+                            <span class="icon">🔑</span>
+                            <button type="button" class="pwd-toggle" id="reg-confirm-toggle"
+                                title="Show/hide password">👁️</button>
+                        </div>
+                        <span class="error-msg" id="reg-confirm-err"></span>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-primary btn-full mt-2" id="register-btn">
+                        <span class="btn-text">Create Account →</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </form>
+
+                <div class="auth-divider">or</div>
+
+                <p class="auth-switch">
+                    Already have an account? <a id="to-login">Sign in here</a>
+                </p>
+            </div>
+            <!-- ─── end views ─── -->
+
+        </div><!-- .auth-card -->
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

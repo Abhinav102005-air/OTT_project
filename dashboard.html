@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamVault — Dashboard</title>
+    <meta name="description"
+        content="Manage all your OTT subscriptions — Netflix, Prime Video, Hotstar — in one beautiful dashboard." />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body>
+
+    <!-- Toast container -->
+    <div id="toast-container"></div>
+
+    <!-- ═══════════════════════════════════════
+     APP SHELL
+═══════════════════════════════════════ -->
+    <div class="app-shell">
+
+        <!-- ── Sidebar Overlay (mobile) ─────── -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- ═══ SIDEBAR ════════════════════════ -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Logo -->
+            <div class="sidebar-logo">
+                <div class="logo-icon">📺</div>
+                <div class="logo-text">Stream<span>Vault</span></div>
+            </div>
+
+            <!-- Nav -->
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <span class="nav-section-label">Main</span>
+
+                <a class="nav-item" data-section="section-dashboard" id="nav-dashboard" role="button" tabindex="0">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+
+                <a class="nav-item" data-section="section-subscriptions" id="nav-subscriptions" role="button"
+                    tabindex="0">
+                    <span class="nav-icon">📡</span>
+                    <span class="nav-label">Subscriptions</span>
+                </a>
+
+                <span class="nav-section-label">Account</span>
+
+                <a class="nav-item" data-section="section-profile" id="nav-profile" role="button" tabindex="0">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </a>
+
+                <a class="nav-item nav-item-logout" id="logout-btn" role="button" tabindex="0">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-label">Logout</span>
+                </a>
+            </nav>
+
+            <!-- Sidebar footer: user info -->
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar user-initials">??</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name user-name-display">Loading…</div>
+                        <div class="sidebar-user-role">Free Member</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <!-- END SIDEBAR -->
+
+        <!-- ═══ MAIN AREA ══════════════════════ -->
+        <div class="main-area">
+
+            <!-- ── Top Navbar ───────────────────── -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle icon-btn" id="menu-toggle" title="Open menu"
+                        aria-label="Toggle sidebar">☰</button>
+                    <h1 class="page-title" id="page-title">Dashboard</h1>
+                </div>
+                <div class="navbar-right">
+                    <!-- Search -->
+                    <div class="navbar-search">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search…" aria-label="Search subscriptions" id="search-input" />
+                    </div>
+                    <!-- Notification bell -->
+                    <button class="icon-btn" title="Notifications" aria-label="Notifications" id="notif-btn">
+                        🔔
+                        <span class="notif-dot"></span>
+                    </button>
+                    <!-- Theme toggle -->
+                    <button class="theme-toggle" id="dash-theme-btn" title="Toggle theme"
+                        aria-label="Toggle dark/light mode">
+                        <span class="theme-toggle-icon moon">🌙</span>
+                        <span class="theme-toggle-icon sun">☀️</span>
+                    </button>
+                    <!-- User avatar -->
+                    <div class="navbar-avatar user-initials" title="Your profile" id="navbar-avatar">??</div>
+                    <span id="navbar-username"
+                        style="font-size:0.88rem;font-weight:600;color:var(--text-secondary)">…</span>
+                </div>
+            </header>
+
+            <!-- ── Page Content ──────────────────── -->
+            <main class="page-content">
+
+                <!-- ════════════════════════════════
+           SECTION: DASHBOARD
+      ════════════════════════════════ -->
+                <section class="page-section" id="section-dashboard">
+
+                    <!-- Welcome banner -->
+                    <div class="welcome-banner glass animate-fadeUp">
+                        <span class="welcome-emoji">🎬</span>
+                        <h1>Welcome back, <span id="welcome-name">User</span>!</h1>
+                        <p>Here's an overview of all your OTT subscriptions.</p>
+                    </div>
+
+                    <!-- Stats grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card stat-card-1 animate-scaleIn" style="animation-delay:0.05s">
+                            <div class="stat-icon stat-icon-1">📋</div>
+                            <div class="stat-value" id="stat-total-subs">0</div>
+                            <div class="stat-label">Active Subscriptions</div>
+                            <div class="stat-change up">↑ All active</div>
+                        </div>
+                        <div class="stat-card stat-card-2 animate-scaleIn" style="animation-delay:0.1s">
+                            <div class="stat-icon stat-icon-2">💸</div>
+                            <div class="stat-value" id="stat-monthly-cost">₹0</div>
+                            <div class="stat-label">Monthly Spend</div>
+                        </div>
+                        <div class="stat-card stat-card-3 animate-scaleIn" style="animation-delay:0.15s">
+                            <div class="stat-icon stat-icon-3">📺</div>
+                            <div class="stat-value" id="stat-platforms">0</div>
+                            <div class="stat-label">Platforms</div>
+                        </div>
+                        <div class="stat-card stat-card-4 animate-scaleIn" style="animation-delay:0.2s">
+                            <div class="stat-icon stat-icon-4">💰</div>
+                            <div class="stat-value" id="stat-saved">₹0</div>
+                            <div class="stat-label">Bundle Savings</div>
+                        </div>
+                    </div>
+
+                    <!-- Recent subscriptions -->
+                    <div class="section-header">
+                        <div>
+                            <div class="section-title">Your Subscriptions</div>
+                            <div class="section-subtitle">All active OTT plans at a glance</div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" id="add-sub-btn-dash">➕ Add Plan</button>
+                    </div>
+                    <div id="dashboard-subs-preview"></div>
+
+                </section>
+
+                <!-- ════════════════════════════════
+           SECTION: SUBSCRIPTIONS
+      ════════════════════════════════ -->
+                <section class="page-section" id="section-subscriptions">
+
+                    <!-- Header -->
+                    <div class="section-header" style="margin-bottom:28px">
+                        <div>
+                            <h2 class="section-title">OTT Subscriptions</h2>
+                            <div class="section-subtitle">Browse platforms and pick your perfect plan</div>
+                        </div>
+                        <button class="btn btn-primary" id="add-sub-btn">➕ Add Subscription</button>
+                    </div>
+
+                    <!-- Platform cards -->
+                    <div class="section-header">
+                        <div class="section-title" style="font-size:1rem">🎯 Available Platforms</div>
+                    </div>
+                    <div class="platform-grid" id="platform-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Active subscriptions list -->
+                    <div class="section-header" style="margin-top:12px">
+                        <div class="section-title" style="font-size:1rem">📋 My Subscriptions</div>
+                    </div>
+                    <div class="subs-list" id="subs-list">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                </section>
+
+                <!-- ════════════════════════════════
+           SECTION: PROFILE
+      ════════════════════════════════ -->
+                <section class="page-section" id="section-profile">
+
+                    <!-- Profile header card -->
+                    <div class="glass profile-header animate-fadeUp">
+                        <div class="profile-avatar-lg" id="profile-initials">??</div>
+                        <div class="profile-info">
+                            <h2 id="profile-name-display">Username</h2>
+                            <p>Member since <span id="profile-joined">—</span></p>
+                            <div class="profile-badges">
+                                <span class="badge badge-accent">✨ Free Plan</span>
+                                <span class="badge badge-cyan">📺 OTT Manager</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Edit profile form -->
+                    <div class="glass" style="padding:28px;margin-top:20px">
+                        <h3 style="margin-bottom:20px">Account Details</h3>
+                        <div class="profile-form">
+                            <div class="form-group">
+                                <label for="profile-username-field">Username</label>
+                                <div class="input-wrap">
+                                    <input type="text" id="profile-username-field" readonly
+                                        style="opacity:0.7;cursor:not-allowed" />
+                                    <span class="icon">👤</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-email">Email (optional)</label>
+                                <div class="input-wrap">
+                                    <input type="email" id="profile-email" placeholder="your@email.com" />
+                                    <span class="icon">📧</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-display-name">Display Name</label>
+                                <div class="input-wrap">
+                                    <input type="text" id="profile-display-name"
+                                        placeholder="How should we greet you?" />
+                                    <span class="icon">✏️</span>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:12px;margin-top:4px">
+                                <button class="btn btn-primary" id="profile-save-btn">💾 Save Changes</button>
+                                <button class="btn btn-glass" id="logout-btn-profile"
+                                    onclick="Session.clear();window.location.href='index.html'">🚪 Logout</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danger zone -->
+                    <div class="glass" style="padding:28px;margin-top:20px;border-color:rgba(239,68,68,0.25)">
+                        <h3 style="margin-bottom:8px;color:#f87171">⚠️ Danger Zone</h3>
+                        <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:14px">
+                            Clear all your local data. This cannot be undone.
+                        </p>
+                        <button class="btn btn-danger btn-sm" id="clear-data-btn">🗑️ Clear All Data</button>
+                    </div>
+
+                </section>
+
+            </main><!-- .page-content -->
+        </div><!-- .main-area -->
+    </div><!-- .app-shell -->
+
+    <!-- ═══ ADD SUBSCRIPTION MODAL ═══ -->
+    <div class="modal-backdrop" id="add-sub-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h3 id="modal-title">➕ Add Subscription</h3>
+                <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <!-- Step 1: Platform -->
+                <div class="form-group" style="margin-bottom:20px">
+                    <label>Select Platform</label>
+                    <div class="platform-select-row" id="modal-platforms">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+                <!-- Step 2: Plan -->
+                <div class="form-group">
+                    <label>Choose Plan</label>
+                    <div id="modal-plans">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-glass" id="modal-cancel-btn"
+                    onclick="document.getElementById('add-sub-modal').classList.remove('open')">Cancel</button>
+                <button class="btn btn-glass w-full" id="modal-save-btn" disabled>Save Subscription</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts (order matters) -->
+    <script src="js/utils.js"></script>
+    <script src="js/subscriptions.js"></script>
+    <script src="js/dashboard.js"></script>
+
+    <!-- Clear data button logic -->
+    <script>
+        document.getElementById('clear-data-btn')?.addEventListener('click', () => {
+            if (confirm('This will delete ALL your local data including subscriptions. Continue?')) {
+                localStorage.clear();
+                Toast.warning('All data cleared 🧹');
+                setTimeout(() => window.location.href = 'index.html', 1000);
+            }
+        });
+        document.getElementById('notif-btn')?.addEventListener('click', () => {
+            Toast.info('No new notifications 🔔');
+        });
+    </script>
+</body>
+
+</html>
