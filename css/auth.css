@@ -1,0 +1,152 @@
+/* ============================================================
+   auth.css — Login & Register Page Styles
+   StreamVault OTT Manager
+   ============================================================ */
+
+/* ── Auth Page Layout ────────────────────────────────────── */
+.auth-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+/* ── Auth Card ───────────────────────────────────────────── */
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 36px;
+  animation: scaleIn 0.5s cubic-bezier(.22,1,.36,1) both;
+  position: relative;
+}
+
+/* ── Logo ────────────────────────────────────────────────── */
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.logo-icon {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 0 10px rgba(124,58,237,0.6));
+  animation: pulse-logo 3s ease-in-out infinite;
+}
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f1f0f7, var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+.logo-text span { color: var(--accent-2); -webkit-text-fill-color: var(--accent-2); }
+
+@keyframes pulse-logo {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(124,58,237,0.5)); }
+  50%       { filter: drop-shadow(0 0 18px rgba(168,85,247,0.8)); }
+}
+
+/* ── Auth Views (Login / Register) ──────────────────────── */
+.auth-view { display: none; }
+.auth-view.active {
+  display: block;
+  animation: fadeUp 0.35s cubic-bezier(.22,1,.36,1) both;
+}
+
+.auth-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.auth-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+/* ── Auth Form ───────────────────────────────────────────── */
+.auth-form { margin-top: 4px; }
+
+/* Ripple hover on inputs */
+.input-wrap input:hover:not(:focus) {
+  border-color: rgba(124,58,237,0.3);
+}
+
+/* ── Submit Button overrides for Auth ────────────────────── */
+.auth-form .btn-primary {
+  height: 48px;
+  font-size: 0.97rem;
+  letter-spacing: 0.03em;
+}
+
+/* ── Demo Hint ───────────────────────────────────────────── */
+.demo-hint {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(124,58,237,0.08);
+  border: 1px solid rgba(124,58,237,0.18);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ── Divider ─────────────────────────────────────────────── */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin: 18px 0;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--glass-border);
+}
+
+/* ── Switch link ─────────────────────────────────────────── */
+.auth-switch {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.auth-switch a {
+  color: var(--accent-2);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+.auth-switch a:hover { color: var(--accent); text-decoration: underline; }
+
+/* ── Theme toggle position (auth page) ──────────────────── */
+.auth-theme-toggle-wrap {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.auth-theme-toggle-wrap span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 20px;
+  }
+  .auth-title { font-size: 1.5rem; }
+}
